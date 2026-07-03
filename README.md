@@ -2,12 +2,6 @@
 ---
 # ⚡ Cloudflare Scanner | اسکنر کلودفلر
 
-<p align="center">
-  <img src="https://img.shields.io/github/downloads/AbadanVpn/Cloudflare-Scanner/total?style=for-the-badge&color=orange" alt="Downloads">
-  <img src="https://img.shields.io/github/v/release/AbadanVpn/Cloudflare-Scanner?style=for-the-badge&color=green" alt="Release">
-  <img src="https://img.shields.io/github/license/AbadanVpn/Cloudflare-Scanner?style=for-the-badge&color=blue" alt="License">
-</p>
-
 ---
 
 ### ✨ ویژگی‌های کلیدی (Key Features)
