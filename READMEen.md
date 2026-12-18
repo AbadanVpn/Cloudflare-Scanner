@@ -6,64 +6,73 @@
   <img src="https://img.shields.io/github/license/AbadanVpn/Cloudflare-Scanner?style=for-the-badge&color=blue" alt="License">
 </p>
 
+<p align="center">
+  <img src="assets/screenshot-en.png" alt="Cloudflare Scanner" width="420">
+</p>
+
+A desktop tool for finding clean Cloudflare IPs: it scans the official IPv4 and IPv6 ranges, measures ping, detects the region (data center), and tests download speed — with a Persian/English interface and RTL/LTR layouts.
+
 ---
 
 ### ✨ Key Features
 
-* **Fully Automated & Intelligent Scanning:** Automatically tests and pings official Cloudflare IPv4 and IPv6 ranges with no manual configuration needed.
-* **Modern Dark Mode UI:** Beautiful, smooth, dark-themed interface built with PySide6 (Qt).
-* **Simultaneous Bilingual System:** Full support for **Persian** and **English** with instant RTL/LTR layout switching.
-* **Real Download Speed Test:** Measures clean IP download speed in megabytes per second.
-* **Regional (IATA) Filtering:** Filter and test IPs by specific Cloudflare data centers (e.g., SJC, FRA, etc.).
-* **Easy Export:** Extract final clean IP list as a `.txt` file with one click.
-* **Fully Asynchronous (Asyncio):** Ultra-fast scanning thanks to non-blocking architecture.
+* **Official Cloudflare ranges:** all 15 IPv4 and all 7 IPv6 ranges from [cloudflare.com/ips](https://www.cloudflare.com/ips/), scanned fully asynchronously.
+* **Region detection on your selected port:** each IP's region (e.g. FRA, SJC) is read over HTTPS on the port you picked; healthy IPs without a region are kept and labelled "Unknown" instead of being dropped.
+* **Visible, honest speed test:** download speed (MB/s) is shown on every result card together with ping and region; failed (zero-speed) IPs are removed from the list.
+* **Regional (IATA) filter:** speed-test only the IPs of one data center, by its three-letter code.
+* **Easy export:** save the final list as a `.txt` file — after a scan alone or after a speed test.
+* **Modern dark UI:** neutral theme with a single Cloudflare-orange accent, bundled Vazirmatn font, a real app icon, and a flexible window size.
+* **Bilingual Persian/English** with instant language and layout-direction (RTL/LTR) switching. (There is no Chinese UI; only a Chinese README.)
 
 ---
 
-### 🚀 Local Setup
+### 🚀 Run from source
 
-If you prefer to run the project directly from source code, follow these steps:
+Requires **Python 3.10 or higher**.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AbadanVpn/Cloudflare-Scanner.git
-   cd Cloudflare-Scanner
-   ```
+```bash
+git clone https://github.com/AbadanVpn/Cloudflare-Scanner.git
+cd Cloudflare-Scanner
+pip install -r requirements.txt
+python main.py
+```
 
-2. **Install dependencies:**
-   This project requires Python 3.8 or higher.
-   ```bash
-   pip install PySide6 aiohttp
-   ```
+Run the tests:
 
-3. **Run the application:**
-   ```bash
-   python main.py
-   ```
+```bash
+pip install pytest
+python -m pytest tests/ -q
+```
 
 ---
 
-### 📦 Download Ready-to-Use Release
+### 📦 Download the ready-to-use release
 
-If you don't need the source code and want to use the app directly, go to the **Releases** section on the right side of this page and download the latest compiled `CloudflareScanner.exe` (no additional tools required).
+Grab the latest `CloudflareScanner.exe` from the **Releases** section of this page; no Python or extra tools needed. A `CloudflareScanner.exe.sha256` checksum is published next to it so you can verify the download.
+
+---
+
+### ⚠️ Limits and technical notes
+
+* The speed test is a single connection lasting about 3 seconds (including connect and TLS time); treat the number as a comparison between IPs, not an exact bandwidth measurement.
+* Probes connect directly to an IP while presenting `speed.cloudflare.com`; because the TLS certificate is issued for the hostname rather than the IP, certificate verification is disabled for these probes. Treat the reported region as a hint, not proof.
+* Results depend on your network and filtering path; an IP that is clean today may not be tomorrow.
 
 ---
 
 ### 🛠️ Technologies
 
 - Python 3.10+
-- PySide6 (Qt for Python) – GUI framework
-- Asyncio & Aiohttp – Parallel, asynchronous connection handling
-- GitHub Actions – Automated compilation and EXE releases
+- PySide6 (Qt for Python) — GUI
+- asyncio & aiohttp — parallel, asynchronous scanning
+- GitHub Actions — automated tests and EXE builds
 
 ---
 
 ### 📝 License
 
-This project is released under the MIT License. You are free to use, modify, and redistribute it as long as you credit the original developer.
+Released under the MIT License; use, modify, and redistribute with credit to the original developer. The bundled Vazirmatn font is under the OFL (`assets/fonts/OFL.txt`).
 
----
+### ❕ Note
 
-### ❕ Note:
-
-This project is written entirely in Ai
+This project was written with the help of AI.

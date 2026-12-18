@@ -6,64 +6,72 @@
   <img src="https://img.shields.io/github/license/AbadanVpn/Cloudflare-Scanner?style=for-the-badge&color=blue" alt="许可证">
 </p>
 
+<p align="center">
+  <img src="assets/screenshot-en.png" alt="Cloudflare Scanner" width="420">
+</p>
+
+一款用于寻找干净 Cloudflare IP 的桌面工具：扫描官方 IPv4 与 IPv6 网段，测量延迟，识别区域（数据中心），并测试下载速度。界面支持波斯语/英语双语切换（RTL/LTR 布局）。注意：程序界面本身没有中文，只有这份中文说明。
+
 ---
 
 ### ✨ 主要功能
 
-* **全自动智能扫描：** 自动测试和 Ping Cloudflare 官方 IPv4 和 IPv6 网段，无需手动配置。
-* **现代深色界面：** 使用 PySide6 (Qt) 构建的精美、流畅、深色主题界面。
-* **双语实时切换：** 完全支持**波斯语**和**英语**，并可即时切换 RTL/LTR 布局。
-* **真实下载速度测试：** 以 MB/s 为单位测量干净 IP 的下载速度。
-* **区域（IATA）筛选：** 按特定 Cloudflare 数据中心（如 SJC、FRA 等）筛选和测试 IP。
-* **一键导出：** 一键将最终干净 IP 列表提取为 `.txt` 文件。
-* **全异步（Asyncio）架构：** 借助非阻塞架构实现超快速扫描。
+* **官方网段全覆盖：** 扫描 [cloudflare.com/ips](https://www.cloudflare.com/ips/) 的全部 15 个 IPv4 网段与全部 7 个 IPv6 网段，全异步高速扫描。
+* **在所选端口上识别区域：** 通过 HTTPS 在你选择的端口上读取每个 IP 的区域（如 FRA、SJC）；无法识别区域但可用的 IP 会保留并标记为“未知”，不会被丢弃。
+* **真实可见的测速：** 每张结果卡片都会显示下载速度（MB/s）、延迟与区域；测速失败（速度为 0）的 IP 会从列表中移除。
+* **区域（IATA）筛选：** 按三字母数据中心代码，只测试某一区域的 IP。
+* **一键导出：** 将最终列表保存为 `.txt` 文件——仅扫描后或测速后均可导出。
+* **现代深色界面：** 中性深色主题 + Cloudflare 橙色主色，内置 Vazirmatn 字体、专属图标与可调整的窗口尺寸。
 
 ---
 
-### 🚀 本地运行
+### 🚀 从源码运行
 
-如果你想直接从源码运行项目，请按照以下步骤操作：
+需要 **Python 3.10 或更高版本**。
 
-1. **克隆仓库：**
-   ```bash
-   git clone https://github.com/AbadanVpn/Cloudflare-Scanner.git
-   cd Cloudflare-Scanner
-   ```
+```bash
+git clone https://github.com/AbadanVpn/Cloudflare-Scanner.git
+cd Cloudflare-Scanner
+pip install -r requirements.txt
+python main.py
+```
 
-2. **安装依赖：**
-   本项目需要 Python 3.8 或更高版本。
-   ```bash
-   pip install PySide6 aiohttp
-   ```
+运行测试：
 
-3. **运行程序：**
-   ```bash
-   python main.py
-   ```
+```bash
+pip install pytest
+python -m pytest tests/ -q
+```
 
 ---
 
 ### 📦 下载编译好的版本
 
-如果你不需要源码，想直接使用程序，请前往页面右侧的 **Releases** 部分，下载最新编译好的 `CloudflareScanner.exe`（无需安装任何额外工具）。
+在本页的 **Releases** 部分下载最新的 `CloudflareScanner.exe`，无需安装 Python 或其他工具。旁边还附有 `CloudflareScanner.exe.sha256` 校验文件，可用于验证下载完整性。
+
+---
+
+### ⚠️ 限制与技术说明
+
+* 测速为单连接、约 3 秒（含连接与 TLS 时间），数值仅供 IP 之间比较，并非精确带宽测量。
+* 探测会直连 IP 并使用 `speed.cloudflare.com` 作为主机名；由于 TLS 证书是签发给域名而非 IP，这类探测会关闭证书验证。区域结果请视为参考，而非确凿证明。
+* 结果取决于你的网络与过滤路径；今天干净的 IP 明天可能就不再干净。
 
 ---
 
 ### 🛠️ 技术栈
 
 - Python 3.10+
-- PySide6（Qt for Python）– GUI 框架
-- Asyncio & Aiohttp – 并行异步连接处理
-- GitHub Actions – 自动编译和发布 EXE 版本
+- PySide6（Qt for Python）— 图形界面
+- asyncio 与 aiohttp — 并行异步扫描
+- GitHub Actions — 自动测试与 EXE 构建
 
 ---
 
 ### 📝 许可证
 
-本项目基于 MIT 许可证发布。你可以自由使用、修改和重新分发，只需注明原作者即可。
+本项目采用 MIT 许可证；使用、修改与再发布时请注明原作者。内置 Vazirmatn 字体采用 OFL 许可证（`assets/fonts/OFL.txt`）。
 
----
+### ❕ 注意
 
-### ❕ 注意：
-
-本项目完全使用 AI 编写。
+本项目是在 AI 的帮助下编写的。
